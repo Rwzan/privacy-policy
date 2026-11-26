@@ -58,80 +58,105 @@
 <!-- ===================== ARABIC ===================== -->
 <section class="policy" id="ar" lang="ar" dir="rtl">
   <h1>سياسة الخصوصية لتطبيق «دواي»</h1>
-  <p class="meta">آخر تحديث: 1 نوفمبر 2026</p>
+  <p class="meta">آخر تحديث: 26 نوفمبر 2026</p>
 
-  <p>«دواي» (Dawai) تطبيق للآيفون يساعد المستفيد على تنظيم أدويته والتذكير بها، ويتيح لمقدّم الرعاية متابعة الالتزام بالجرعات. صُمّم التطبيق على مبدأ <strong>الخصوصية افتراضياً</strong>: لا حسابات، ولا خوادم، وبياناتكم تبقى على جهازكم.</p>
+  <p>«دواي» (Dawai) تطبيق للآيفون يساعد المستفيد على تنظيم أدويته والتذكير بها، ويتيح لمقدّم الرعاية متابعة الالتزام بالجرعات من جهازه. لا يحتاج التطبيق إلى حساب أو تسجيل دخول، ويستخدم خدمة <strong>iCloud (CloudKit) من Apple</strong> لمزامنة البيانات بين جهاز المستفيد وجهاز مقدّم الرعاية.</p>
   <p>المطوّر: فريق «دواي»: سديم الهلابي، روزان المفلحي، شيماء الحميضي، نوره المقحم، وجد وائل — للتواصل: <a href="mailto:wajdabdelhai@gmail.com" dir="ltr">wajdabdelhai@gmail.com</a>.</p>
 
   <h2>1. ملخص سريع</h2>
   <ul>
     <li>لا يطلب التطبيق بريداً إلكترونياً ولا رقم جوال ولا كلمة مرور.</li>
-    <li>لا يُرسل التطبيق بياناتكم إلى أي خادم، ولا يتصل بالإنترنت لنقلها.</li>
-    <li>لا توجد تحليلات ولا تتبّع ولا إعلانات ولا مكتبات طرف ثالث.</li>
-    <li>نحن (المطوّر) لا نستطيع الاطلاع على بياناتكم لأنها لا تصلنا أصلاً.</li>
+    <li>تُحفظ بياناتكم على جهازكم، <strong>وبعد موافقتكم تُرسل نسخة منها إلى iCloud</strong> عبر Apple لمزامنتها مع مقدّم الرعاية المرتبط بكم.</li>
+    <li>لا توجد تحليلات ولا تتبّع ولا إعلانات ولا مكتبات طرف ثالث، ولا نبيع بياناتكم.</li>
+    <li>الخدمات الخارجية الوحيدة هي خدمات Apple (iCloud والإشعارات)، وصفحة رابط الدعوة المستضافة على GitHub Pages.</li>
   </ul>
 
-  <h2>2. البيانات التي يعالجها التطبيق على جهازكم</h2>
+  <h2>2. البيانات التي يعالجها التطبيق</h2>
   <ul>
-    <li><strong>الاسم الأول:</strong> تُدخلونه عند البدء ويُستخدم للعرض فقط، وليس للتوثيق.</li>
+    <li><strong>الاسم الأول:</strong> تُدخلونه عند البدء ويُستخدم للعرض فقط، ويظهر لمقدّم الرعاية أو المستفيد المرتبط بكم.</li>
     <li><strong>الدور:</strong> مستفيد أو مقدّم رعاية.</li>
-    <li><strong>مفتاح تشفير الهوية:</strong> يُنشأ مفتاح توقيع (P-256) على جهازكم ويُحفظ في سلسلة المفاتيح (Keychain)، ولا يغادر الجهاز. ويُستخدم معرّف مشتق منه (بصمة SHA-256 للمفتاح العام) لتمييز هويتكم داخل التطبيق.</li>
-    <li><strong>بيانات الأدوية:</strong> الاسم، الجرعة، الوقت، الأيام، التكرار، المدة، والتعليمات.</li>
-    <li><strong>صورة الدواي أو علبته (اختيارية):</strong> تختارونها عبر منتقي الصور في النظام، فلا يصل التطبيق إلا للصورة التي تختارونها وليس لكامل مكتبتكم.</li>
-    <li><strong>سجل الجرعات:</strong> هل تم تناولها في وقتها أو متأخرة أو فائتة، ويُستخدم لتقارير الالتزام الأسبوعية.</li>
-    <li><strong>بيانات الربط:</strong> دعوات الربط مع مقدّم الرعاية أو المستفيد وحالتها.</li>
+    <li><strong>معرّف مجهول ومفتاح الهوية:</strong> يُنشئ التطبيق معرّفاً مجهولاً (مثل <span dir="ltr">dawai_anon_…</span>)، ومفتاح توقيع (P-256) يُحفظ في سلسلة المفاتيح (Keychain) ولا يغادر جهازكم. تُستخدم بصمة المفتاح العام ضمن دعوات الربط.</li>
+    <li><strong>بيانات الأدوية:</strong> الاسم، الجرعة، الأوقات، الأيام، التكرار، المدة، والتعليمات.</li>
+    <li><strong>صورة علبة الدواء (اختيارية):</strong> تلتقطونها بالكاميرا أو تختارونها من الصور، ولا يصل التطبيق إلا للصورة التي تلتقطونها أو تختارونها. تُضغط الصورة قبل مزامنتها.</li>
+    <li><strong>سجل الجرعات:</strong> وقت كل جرعة، وهل أُخذت في وقتها أو متأخرة أو فاتت، ويُستخدم لتقارير الالتزام.</li>
+    <li><strong>بيانات الربط:</strong> دعوات الربط، والعلاقات النشطة (معرّفا الطرفين واسماهما الأولان وتاريخ الربط)، وطلبات حذف الأدوية.</li>
     <li><strong>إعدادات التطبيق:</strong> المظهر وتفضيل الإشعارات.</li>
   </ul>
-  <p>تُخزَّن بيانات التطبيق محلياً على جهازكم (في UserDefaults)، والمفتاح في Keychain. <strong>لا نجمع</strong> الموقع الجغرافي ولا جهات الاتصال ولا البيانات المالية ولا معرّفات الإعلانات.</p>
+  <p><strong>لا نجمع</strong> الموقع الجغرافي ولا جهات الاتصال ولا البيانات المالية ولا معرّفات الإعلانات.</p>
 
-  <h2>3. كيف تُستخدم البيانات</h2>
+  <h2>3. أين تُحفظ البيانات</h2>
   <ul>
-    <li>جدولة إشعارات التذكير في موعد الجرعة، وتنبيه بالجرعة الفائتة بعد مهلة 30 دقيقة.</li>
-    <li>عرض قائمة أدوية اليوم وتأكيد الجرعات.</li>
-    <li>إعداد تقارير الالتزام الأسبوعية (النسبة، التفصيل اليومي، المقارنة بالأسبوع السابق).</li>
-    <li>إدارة الربط بين المستفيد ومقدّم الرعاية وصلاحيات كلٍّ منهما داخل التطبيق.</li>
+    <li><strong>على جهازكم:</strong> بيانات التطبيق في ذاكرة التطبيق، والهوية والمفتاح في Keychain.</li>
+    <li><strong>في iCloud (CloudKit):</strong> إذا وافقتم على المزامنة في شاشة الموافقة عند بدء الاستخدام، وكان الجهاز مسجّلاً في iCloud، يرفع التطبيق نسخة من بيانات الأدوية (ومنها الصور) وسجل الجرعات وطلبات الحذف وبيانات الربط إلى قاعدة بيانات التطبيق في iCloud، الخاصة بالتطبيق والمُدارة من Apple. يحدث هذا للمستفيد حتى قبل الربط مع مقدّم رعاية، لتكون البيانات جاهزة عند الربط.</li>
+  </ul>
+  <div class="note">
+    <strong>شفافية حول النسخة الحالية:</strong> تُحفظ بيانات المزامنة في <strong>قاعدة البيانات العامة</strong> لتطبيق «دواي» على iCloud، وتُنظَّم حسب المعرّف المجهول لكل مستخدم. تنقل Apple البيانات مشفّرة وتحفظها على خوادمها، لكن التطبيق لا يشفّرها تشفيراً إضافياً من طرفه، فيمكن تقنياً لمستخدم آخر للتطبيق يعرف معرّفكم أن يصل إليها، ويمكن لفريق التطوير الاطلاع عليها من لوحة إدارة iCloud. لذلك ننصح بعدم كتابة معلومات حساسة إضافية في الملاحظات أو التعليمات.
+  </div>
+  <p>إذا لم توافقوا، أو لم تكونوا مسجّلين في iCloud، يعمل التطبيق محلياً فقط ولا تتم المزامنة ولا الربط بين جهازين. ويمكنكم تغيير اختياركم في أي وقت من الإعدادات.</p>
+
+  <h2>4. كيف تُستخدم البيانات</h2>
+  <ul>
+    <li>جدولة التذكيرات في مواعيد الجرعات، وتنبيه بالجرعة المتأخرة.</li>
+    <li>عرض أدوية اليوم وتأكيد الجرعات.</li>
+    <li>إعداد تقارير الالتزام (النسبة، التفصيل اليومي، المقارنة بالأسبوع السابق).</li>
+    <li>الربط بين المستفيد ومقدّم الرعاية (بحد أقصى 3 مقدّمي رعاية لكل مستفيد)، ومزامنة الأدوية والجرعات بينهم، وإدارة صلاحيات كلٍّ منهم.</li>
   </ul>
   <p>لا نستخدم بياناتكم للإعلانات أو التسويق أو بناء ملفات تعريفية، ولا نبيعها.</p>
 
-  <h2>4. الإشعارات</h2>
-  <p>يستخدم التطبيق <strong>إشعارات محلية</strong> مجدولة على جهازكم، ولا تمرّ عبر أي خادم. يطلب التطبيق إذن الإشعارات من النظام، ويمكنكم إيقافه من إعدادات التطبيق أو من إعدادات iOS في أي وقت، لكن ذلك يمنع وصول التذكيرات.</p>
+  <h2>5. الأذونات</h2>
+  <ul>
+    <li><strong>الإشعارات:</strong> لتذكيرات الجرعات وتنبيهات التأخر. تُجدول على جهازكم، ويستخدم التطبيق أيضاً إشعارات صامتة من Apple لإعلامه بوجود تحديثات من الطرف المرتبط.</li>
+    <li><strong>المنبّه (AlarmKit):</strong> لتشغيل تنبيه صوتي بملء الشاشة عند موعد الجرعة حتى في الوضع الصامت، على الأجهزة التي تدعمه.</li>
+    <li><strong>الكاميرا:</strong> لالتقاط صورة علبة الدواء فقط.</li>
+    <li><strong>الصور:</strong> لاختيار صورة علبة الدواء فقط.</li>
+    <li><strong>النشاط المباشر (Live Activity):</strong> لعرض الجرعة القادمة على شاشة القفل.</li>
+  </ul>
+  <p>يمكنكم سحب أي إذن من إعدادات iOS في أي وقت، لكن بعض المزايا قد تتوقف. <strong>تنبيه:</strong> قد يظهر اسم الدواء ووقته في الإشعارات والمنبّه وعلى شاشة القفل، فيراه من يرى جهازكم. يمكنكم تغيير ذلك من إعدادات الإشعارات في iOS.</p>
 
-  <h2>5. الربط مع مقدّم الرعاية ومشاركة البيانات</h2>
-  <p>يتم الربط بإنشاء رابط دعوة (<span dir="ltr">dawai://invite?token=…</span>) صالح <strong>15 دقيقة</strong>. أنتم من تقررون كيف ترسلونه (رسالة نصية أو تطبيق محادثة أو غيره) وإلى من، وتخضع تلك الوسيلة لسياسة خصوصية مزوّدها لا لسياستنا. ويمكن لأي طرف إلغاء دعوة معلّقة أو إنهاء الربط لاحقاً.</p>
-  <p>يوفّر التطبيق أيضاً مشاركة تقرير الالتزام عبر قائمة المشاركة في النظام؛ لا يُرسَل التقرير إلا عندما تختارون أنتم الوجهة.</p>
-  <div class="note">
-    <strong>شفافية حول النسخة الحالية:</strong> لا ينقل «دواي» حالياً أي بيانات بين جهازين، ولا يرسل تنبيهات إلى جهاز مقدّم الرعاية. وإذا أضفنا مستقبلاً مزايا مزامنة سحابية أو إشعارات بين الأجهزة، فسنحدّث هذه السياسة أولاً، وسنُعلمكم داخل التطبيق، ولن نفعّلها دون موافقتكم.
-  </div>
-  <p>خارج ما سبق، لا نشارك بياناتكم مع أي جهة، ولا نملك ما يمكن تسليمه للغير لأننا لا نحتفظ بشيء.</p>
+  <h2>6. الربط مع مقدّم الرعاية ومشاركة البيانات</h2>
+  <ul>
+    <li>يتم الربط برابط دعوة صالح <strong>15 دقيقة</strong>. يحتوي الرابط على اسمكم الأول ودوركم ومعرّفكم المجهول وبصمة مفتاحكم ورمز الدعوة. أنتم من تقررون كيف ترسلونه وإلى من، وتخضع وسيلة الإرسال (مثل واتساب أو الرسائل) لسياسة خصوصية مزوّدها.</li>
+    <li>يفتح الرابط صفحة مستضافة على GitHub Pages (<span dir="ltr">wajdwael.github.io</span>) تنقلكم إلى التطبيق. قد تعالج GitHub بيانات تقنية مثل عنوان IP وفق سياستها.</li>
+    <li>بعد الربط، يرى مقدّم الرعاية أدوية المستفيد وصورها وسجل جرعاته وتقاريره، ويمكنه إضافة الأدوية وتعديلها والرد على طلبات الحذف.</li>
+    <li>يمكن لأي طرف إلغاء دعوة معلّقة أو إنهاء الربط. بعد إنهاء الربط لا يتلقى الطرف الآخر تحديثات جديدة.</li>
+    <li>يمكنكم مشاركة تقرير الالتزام عبر قائمة المشاركة في iOS، ولا يُرسل إلا إلى الوجهة التي تختارونها.</li>
+  </ul>
+  <p>خارج ما سبق، لا نشارك بياناتكم مع أي جهة إلا إذا ألزمنا بذلك نظام معمول به.</p>
 
-  <h2>6. الحماية</h2>
-  <p>يبقى المفتاح الخاص داخل Keychain ولا يغادر جهازكم، ولا يُنفَّذ أي إجراء لمقدّم الرعاية (كتقارير الالتزام أو حذف دواي) إلا ضمن علاقة ربط مفعّلة ومؤكَّدة. ولأن البيانات محلية، فأمانها مرتبط بأمان جهازكم، ولذلك ننصح بتفعيل رمز القفل وتحديث iOS.</p>
+  <h2>7. الجهات التي تعالج البيانات</h2>
+  <ul>
+    <li><strong>Apple:</strong> تستضيف بيانات المزامنة في iCloud وتوصل الإشعارات، وفق سياسة خصوصية Apple.</li>
+    <li><strong>GitHub:</strong> تستضيف صفحة رابط الدعوة فقط، ولا تصلها بيانات أدويتكم.</li>
+  </ul>
 
-  <h2>7. الاحتفاظ والحذف</h2>
+  <h2>8. الحماية</h2>
+  <p>يبقى المفتاح الخاص في Keychain ولا يغادر جهازكم. لا يستطيع مقدّم الرعاية إضافة دواء أو تعديله أو الاطلاع على التقارير إلا ضمن ربط مفعّل ومؤكَّد. تنقل Apple بيانات المزامنة مشفّرة. لكن كما ذكرنا في البند 3، بيانات المزامنة غير مشفّرة من طرف التطبيق في النسخة الحالية. ننصح بتفعيل رمز القفل وتحديث iOS.</p>
+
+  <h2>9. الاحتفاظ والحذف</h2>
   <ul>
     <li>تبقى البيانات على جهازكم ما دمتم تستخدمون التطبيق.</li>
-    <li><strong>حذف دواي محدد:</strong> من داخل التطبيق. وإذا كنتم مستفيدين مرتبطين بمقدّم رعاية، فقد يمرّ الحذف بطلب يوافق عليه مقدّم الرعاية أو يرفضه، لمنع الحذف غير المقصود.</li>
-    <li><strong>إعادة ضبط الهوية والبيانات:</strong> من الإعدادات ← تفاصيل الهوية ← إعادة ضبط.</li>
-    <li><strong>حذف التطبيق:</strong> يزيل بيانات الأدوية والسجل من جهازكم. وقد يبقى مفتاح الهوية في Keychain بحسب سلوك iOS، وهو لا يحتوي على أي معلومة شخصية، ويمكن إزالته بإعادة الضبط قبل الحذف.</li>
+    <li><strong>حذف دواء محدد:</strong> من داخل التطبيق. وإذا كنتم مستفيدين مرتبطين بمقدّم رعاية، فقد يمر الحذف بطلب يوافق عليه مقدّم الرعاية أو يرفضه، لمنع الحذف غير المقصود.</li>
+    <li><strong>حذف كل بياناتكم:</strong> من الإعدادات ← تفاصيل الهوية ← زر الحذف. يمسح بياناتكم من جهازكم ومن iCloud تلقائياً، وينهي الربط مع الطرف الآخر. ويحتاج اتصالاً بالإنترنت. أما السجلات التي أضافها مقدّم الرعاية المرتبط بكم، فتُحذف من iCloud تلقائياً عندما يفتح التطبيق على جهازه.</li>
+    <li><strong>حذف التطبيق:</strong> يمسح البيانات من جهازكم فقط. لذلك استخدموا زر الحذف أولاً إذا أردتم مسح نسختكم في iCloud.</li>
+    <li><strong>النسخة في iCloud:</strong> تُحذف بزر الحذف كما سبق. وإذا حذفتم التطبيق قبل استخدامه، راسلونا على البريد أدناه وسنحذفها خلال 30 يوماً.</li>
   </ul>
-  <p>لا نحتفظ بنسخة من بياناتكم، فلا يوجد ما نحذفه من جانبنا.</p>
 
-  <h2 id="delete">8. حقوقكم</h2>
-  <p>بما أن البيانات على جهازكم وتحت تحكّمكم الكامل، فبإمكانكم الاطلاع عليها وتعديلها وحذفها وسحب أي إذن مباشرةً من التطبيق ومن إعدادات iOS. وبحسب النظام المعمول به (ومنه نظام حماية البيانات الشخصية في المملكة العربية السعودية) يحق لكم كذلك الاستفسار عن معالجة بياناتكم وتقديم شكوى للجهة المختصة. وإن كان لديكم أي طلب أو سؤال فراسلونا على <a href="mailto:wajdabdelhai@gmail.com" dir="ltr">wajdabdelhai@gmail.com</a>.</p>
+  <h2 id="delete">10. حقوقكم</h2>
+  <p>يمكنكم الاطلاع على بياناتكم وتعديلها وحذفها من التطبيق، وسحب أي إذن من إعدادات iOS، وطلب حذف نسختكم في iCloud. وبحسب الأنظمة المعمول بها (ومنها نظام حماية البيانات الشخصية في المملكة العربية السعودية) يحق لكم كذلك الاستفسار عن معالجة بياناتكم، وطلب نسخة منها أو تصحيحها أو إتلافها، وتقديم شكوى للجهة المختصة. لأي طلب أو سؤال راسلونا على <a href="mailto:wajdabdelhai@gmail.com" dir="ltr">wajdabdelhai@gmail.com</a>.</p>
 
-  <h2>9. خصوصية الأطفال</h2>
-  <p>لا يستهدف التطبيق الأطفال دون 13 سنة ولا نجمع بيانات أحد، وكل ما يُدخل يبقى على جهاز المستخدم. وننصح أولياء الأمور بإدارة التطبيق لأبنائهم.</p>
+  <h2>11. خصوصية الأطفال</h2>
+  <p>لا يستهدف التطبيق الأطفال دون 13 سنة، ولا نجمع عن قصد بيانات أطفال. وإذا علمتم أن طفلاً استخدم التطبيق، راسلونا لحذف بياناته من iCloud.</p>
 
-  <h2>10. كبار السن وإعداد التطبيق نيابةً عنهم</h2>
-  <p>إذا أعدّ أحد أفراد الأسرة التطبيق لأحد كبار السن أو أضاف أدويته، فنوصي بأن يتم ذلك بعلم صاحب الأدوية وموافقته، وأن يكون صاحب القرار في الربط ومن يطّلع على تقاريره.</p>
+  <h2>12. كبار السن وإعداد التطبيق نيابةً عنهم</h2>
+  <p>إذا أعدّ أحد أفراد الأسرة التطبيق لأحد كبار السن أو أضاف أدويته، فنوصي بأن يتم ذلك بعلمه وموافقته، وأن يكون هو صاحب القرار في الربط وفي من يطّلع على أدويته وتقاريره.</p>
 
-  <h2>11. إخلاء مسؤولية طبي</h2>
-  <p>«دواي» أداة تذكير وتنظيم، وليس بديلاً عن الطبيب أو الصيدلي، ولا يقدّم تشخيصاً أو نصيحة علاجية. لا تغيّروا الجرعات إلا بإرشاد مختص، وفي الطوارئ اتصلوا بالإسعاف (997 في السعودية). ولأن التذكيرات محلية، فقد لا تصل في حال تعطّل الجهاز أو تقييد الإشعارات أو وضع التركيز، فلا تعتمدوا عليها وحدها في الأدوية الحرجة.</p>
+  <h2>13. إخلاء مسؤولية طبي</h2>
+  <p>«دواي» أداة تذكير وتنظيم، وليس بديلاً عن الطبيب أو الصيدلي، ولا يقدّم تشخيصاً أو نصيحة علاجية. لا تغيّروا الجرعات إلا بإرشاد مختص، وفي الطوارئ اتصلوا بالإسعاف (997 في السعودية). قد لا تصل التذكيرات في حال تعطّل الجهاز أو تقييد الإشعارات أو وضع التركيز، وقد تتأخر المزامنة مع مقدّم الرعاية إذا انقطع الإنترنت، فلا تعتمدوا عليها وحدها في الأدوية الحرجة.</p>
 
-  <h2>12. تغييرات السياسة</h2>
+  <h2>14. تغييرات السياسة</h2>
   <p>قد نحدّث هذه السياسة، وسيظهر تاريخ آخر تحديث أعلاها، وسنُعلمكم داخل التطبيق بأي تغيير جوهري، خصوصاً إذا تغيّرت طريقة التعامل مع البيانات.</p>
 
-  <h2>13. التواصل</h2>
+  <h2>15. التواصل</h2>
   <p>فريق «دواي»: سديم الهلابي، روزان المفلحي، شيماء الحميضي، نوره المقحم، وجد وائل<br>
   البريد الإلكتروني: <a href="mailto:wajdabdelhai@gmail.com" dir="ltr">wajdabdelhai@gmail.com</a></p>
 </section>
@@ -139,80 +164,105 @@
 <!-- ===================== ENGLISH ===================== -->
 <section class="policy en" id="en" lang="en" dir="ltr">
   <h1>Dawai Privacy Policy</h1>
-  <p class="meta">Last updated: November 1, 2026</p>
+  <p class="meta">Last updated: November 26, 2026</p>
 
-  <p>Dawai (دواي) is an iPhone app that helps a patient organize and be reminded of their medications, and lets a caregiver follow dose adherence. It is built <strong>private by default</strong>: no accounts, no servers, and your data stays on your device.</p>
+  <p>Dawai (دواي) is an iPhone app that helps a patient organize and be reminded of their medications, and lets a caregiver follow dose adherence from their own device. The App needs no account or sign-in, and uses Apple’s <strong>iCloud (CloudKit)</strong> to sync data between the patient’s and the caregiver’s devices.</p>
   <p>Developer: The Dawai team: Sadeem Bin Helabi, Rwzan Maflahi, Shaima Alhomaidhi, Nora Almuqhim, Wajd Wael — Contact: <a href="mailto:wajdabdelhai@gmail.com" dir="ltr">wajdabdelhai@gmail.com</a>.</p>
 
   <h2>1. Summary</h2>
   <ul>
     <li>The App does not ask for an email, phone number or password.</li>
-    <li>The App does not send your data to any server.</li>
-    <li>There are no analytics, tracking, advertising or third-party libraries.</li>
-    <li>We (the developer) cannot see your data because it never reaches us.</li>
+    <li>Your data is stored on your device, <strong>and, with your consent, a copy is sent to iCloud</strong> through Apple to sync with your linked caregiver.</li>
+    <li>There are no analytics, tracking, advertising or third-party libraries, and we do not sell your data.</li>
+    <li>The only external services are Apple’s (iCloud and notifications) and the invitation landing page hosted on GitHub Pages.</li>
   </ul>
 
-  <h2>2. Data the App Handles on Your Device</h2>
+  <h2>2. Data the App Handles</h2>
   <ul>
-    <li><strong>First name:</strong> entered at setup and used for display only, not for authentication.</li>
+    <li><strong>First name:</strong> entered at setup, used for display only, and shown to the patient or caregiver you link with.</li>
     <li><strong>Role:</strong> patient or caregiver.</li>
-    <li><strong>Identity key:</strong> a P-256 signing key is generated on your device and stored in the iOS Keychain; it never leaves the device. An identifier derived from it (a SHA-256 fingerprint of the public key) distinguishes your identity inside the App.</li>
-    <li><strong>Medication data:</strong> name, dosage, time, days, frequency, duration and instructions.</li>
-    <li><strong>Medication photo (optional):</strong> chosen through the system photo picker, so the App only receives the photo you select, not your library.</li>
-    <li><strong>Dose history:</strong> whether doses were on time, late or missed, used for weekly adherence reports.</li>
-    <li><strong>Linking data:</strong> invitations and relationships between patient and caregiver, and their status.</li>
+    <li><strong>Anonymous identifier and identity key:</strong> the App creates an anonymous identifier (such as <span dir="ltr">dawai_anon_…</span>) and a P-256 signing key stored in the iOS Keychain, which never leaves your device. The public key’s fingerprint is used in linking invitations.</li>
+    <li><strong>Medication data:</strong> name, dosage, times, days, frequency, duration and instructions.</li>
+    <li><strong>Medication box photo (optional):</strong> taken with the camera or chosen from Photos; the App only receives the photo you take or select. Photos are compressed before syncing.</li>
+    <li><strong>Dose history:</strong> the time of each dose and whether it was on time, late or missed, used for adherence reports.</li>
+    <li><strong>Linking data:</strong> invitations, active relationships (both users’ identifiers and first names, and the link date) and medication deletion requests.</li>
     <li><strong>App settings:</strong> appearance and notification preference.</li>
   </ul>
-  <p>App data is stored locally on your device (UserDefaults) and the key in the Keychain. We <strong>do not collect</strong> location, contacts, financial data or advertising identifiers.</p>
+  <p>We <strong>do not collect</strong> location, contacts, financial data or advertising identifiers.</p>
 
-  <h2>3. How the Data Is Used</h2>
+  <h2>3. Where Data Is Stored</h2>
   <ul>
-    <li>Scheduling reminder notifications at dose time, and a missed-dose alert after a 30-minute grace period.</li>
+    <li><strong>On your device:</strong> App data in the App’s storage; identity and key in the Keychain.</li>
+    <li><strong>In iCloud (CloudKit):</strong> if you agree to syncing on the consent screen when you start using the App, and the device is signed in to iCloud, the App uploads a copy of medication data (including photos), dose history, deletion requests and linking data to the App’s iCloud database, which belongs to the App and is run by Apple. For patients this happens even before linking with a caregiver, so the data is ready when a link is made.</li>
+  </ul>
+  <div class="note">
+    <strong>Transparency about the current version:</strong> synced data is stored in the App’s <strong>public</strong> iCloud database, organized by each user’s anonymous identifier. Apple encrypts data in transit and stores it on its servers, but the App does not add its own encryption, so another user of the App who knows your identifier could technically access it, and the development team can view it in the iCloud dashboard. We therefore recommend not writing additional sensitive information in notes or instructions.
+  </div>
+  <p>If you do not agree, or are not signed in to iCloud, the App works locally only, with no syncing or linking between devices. You can change your choice at any time in Settings.</p>
+
+  <h2>4. How the Data Is Used</h2>
+  <ul>
+    <li>Scheduling reminders at dose times and late-dose alerts.</li>
     <li>Showing today’s medications and confirming doses.</li>
-    <li>Producing weekly adherence reports (percentage, daily breakdown, comparison with the previous week).</li>
-    <li>Managing the link between patient and caregiver and their permissions inside the App.</li>
+    <li>Producing adherence reports (percentage, daily breakdown, comparison with the previous week).</li>
+    <li>Linking patients and caregivers (up to 3 caregivers per patient), syncing medications and doses between them, and managing each one’s permissions.</li>
   </ul>
   <p>We do not use your data for advertising, marketing or profiling, and we do not sell it.</p>
 
-  <h2>4. Notifications</h2>
-  <p>The App uses <strong>local notifications</strong> scheduled on your device; they do not pass through any server. The App requests notification permission from iOS. You can turn it off in the App’s settings or in iOS Settings at any time, but reminders will then not be delivered.</p>
+  <h2>5. Permissions</h2>
+  <ul>
+    <li><strong>Notifications:</strong> for dose reminders and late-dose alerts, scheduled on your device. The App also uses silent notifications from Apple to learn that the linked person has updates.</li>
+    <li><strong>Alarms (AlarmKit):</strong> to play a full-screen sound alert at dose time even in silent mode, on devices that support it.</li>
+    <li><strong>Camera:</strong> only to photograph the medication box.</li>
+    <li><strong>Photos:</strong> only to choose a photo of the medication box.</li>
+    <li><strong>Live Activity:</strong> to show the next dose on the Lock Screen.</li>
+  </ul>
+  <p>You can withdraw any permission in iOS Settings at any time, though some features may stop working. <strong>Note:</strong> the medication name and time may appear in notifications, alarms and on the Lock Screen, where anyone who sees your device can read them. You can change this in iOS notification settings.</p>
 
-  <h2>5. Caregiver Linking and Sharing</h2>
-  <p>Linking works through an invitation link (<span dir="ltr">dawai://invite?token=…</span>) valid for <strong>15 minutes</strong>. You decide how and to whom you send it (a text message, a chat app, etc.), and that channel is governed by its provider’s own privacy policy, not ours. Either side can cancel a pending invitation or disconnect later.</p>
-  <p>The App also lets you share an adherence report through the iOS share sheet; a report is sent only where you choose to send it.</p>
-  <div class="note">
-    <strong>Transparency about the current version:</strong> Dawai does not currently transmit data between two devices or send alerts to a caregiver’s device. If we add cloud sync or cross-device notifications in the future, we will first update this policy, tell you in the App, and not enable them without your consent.
-  </div>
-  <p>Beyond the above, we share your data with no one, and we hold nothing that could be handed over because we retain no copy.</p>
+  <h2>6. Caregiver Linking and Sharing</h2>
+  <ul>
+    <li>Linking works through an invitation link valid for <strong>15 minutes</strong>. The link contains your first name, role, anonymous identifier, key fingerprint and the invitation code. You decide how and to whom you send it, and that channel (such as WhatsApp or Messages) is governed by its provider’s privacy policy.</li>
+    <li>The link opens a page hosted on GitHub Pages (<span dir="ltr">wajdwael.github.io</span>) that forwards you to the App. GitHub may process technical data such as your IP address under its own policy.</li>
+    <li>Once linked, the caregiver sees the patient’s medications, photos, dose history and reports, and can add and edit medications and respond to deletion requests.</li>
+    <li>Either side can cancel a pending invitation or end the link. After a link ends, the other side receives no new updates.</li>
+    <li>You can share an adherence report through the iOS share sheet; it is sent only where you choose.</li>
+  </ul>
+  <p>Beyond the above, we share your data with no one unless required by applicable law.</p>
 
-  <h2>6. Security</h2>
-  <p>The private key stays in the Keychain on your device. Caregiver actions (such as adherence reports or deleting a medication) require an active, confirmed relationship. Because data is local, its security depends on your device’s security, so we recommend enabling a passcode and keeping iOS updated.</p>
+  <h2>7. Who Processes the Data</h2>
+  <ul>
+    <li><strong>Apple:</strong> hosts synced data in iCloud and delivers notifications, under Apple’s privacy policy.</li>
+    <li><strong>GitHub:</strong> hosts the invitation landing page only and receives none of your medication data.</li>
+  </ul>
 
-  <h2>7. Retention and Deletion</h2>
+  <h2>8. Security</h2>
+  <p>The private key stays in the Keychain on your device. A caregiver can add or edit medications or view reports only within an active, confirmed link. Apple encrypts synced data in transit. However, as explained in section 3, synced data is not encrypted by the App in the current version. We recommend enabling a passcode and keeping iOS updated.</p>
+
+  <h2>9. Retention and Deletion</h2>
   <ul>
     <li>Data remains on your device while you use the App.</li>
     <li><strong>Delete a medication:</strong> from within the App. If you are a patient linked to a caregiver, deletion may go through a request the caregiver approves or rejects, to prevent accidental removal.</li>
-    <li><strong>Reset identity and data:</strong> Settings → Identity details → Reset.</li>
-    <li><strong>Delete the App:</strong> removes medication data and history from your device. The identity key may remain in the Keychain depending on iOS behavior; it contains no personal information, and you can remove it by resetting before deleting.</li>
+    <li><strong>Delete all your data:</strong> Settings → Identity details → the delete button. It automatically erases your data from your device and from iCloud and ends your links. It needs an internet connection. Records added by your linked caregiver are deleted from iCloud automatically when the App next opens on their device.</li>
+    <li><strong>Delete the App:</strong> erases data from your device only, so use the delete button first if you want your iCloud copy erased.</li>
+    <li><strong>The iCloud copy:</strong> is deleted by the delete button as described above. If you deleted the App before using it, email us and we will delete it within 30 days.</li>
   </ul>
-  <p>We keep no copy of your data, so there is nothing for us to delete on our side.</p>
 
-  <h2 id="delete-en">8. Your Rights</h2>
-  <p>Because your data is on your device and under your full control, you can view, edit, delete it and withdraw any permission directly in the App and in iOS Settings. Under applicable law (including Saudi Arabia’s Personal Data Protection Law) you may also ask how your data is processed and lodge a complaint with the competent authority. For any request or question, email <a href="mailto:wajdabdelhai@gmail.com" dir="ltr">wajdabdelhai@gmail.com</a>.</p>
+  <h2 id="delete-en">10. Your Rights</h2>
+  <p>You can view, edit and delete your data in the App, and withdraw any permission in iOS Settings, and request deletion of your iCloud copy. Under applicable law (including Saudi Arabia’s Personal Data Protection Law) you may also ask how your data is processed, request a copy, correction or destruction of it, and lodge a complaint with the competent authority. For any request or question, email <a href="mailto:wajdabdelhai@gmail.com" dir="ltr">wajdabdelhai@gmail.com</a>.</p>
 
-  <h2>9. Children’s Privacy</h2>
-  <p>The App is not directed to children under 13 and we collect no one’s data; everything entered stays on the user’s device. Parents are encouraged to manage the App on behalf of their children.</p>
+  <h2>11. Children’s Privacy</h2>
+  <p>The App is not directed to children under 13, and we do not knowingly collect children’s data. If you learn that a child has used the App, contact us to delete their data from iCloud.</p>
 
-  <h2>10. Older Adults and Setting Up on Their Behalf</h2>
-  <p>If a family member sets up the App or adds medications for an older adult, we recommend doing so with that person’s knowledge and consent, and letting them decide on linking and on who sees their reports.</p>
+  <h2>12. Older Adults and Setting Up on Their Behalf</h2>
+  <p>If a family member sets up the App or adds medications for an older adult, we recommend doing so with that person’s knowledge and consent, and letting them decide on linking and on who sees their medications and reports.</p>
 
-  <h2>11. Medical Disclaimer</h2>
-  <p>Dawai is a reminder and organization tool, not a substitute for a doctor or pharmacist, and gives no diagnosis or treatment advice. Do not change doses without professional guidance; in an emergency call your local emergency number (997 in Saudi Arabia). Because reminders are local, they may not arrive if the device is off, notifications are restricted or a Focus mode is active, so do not rely on them alone for critical medication.</p>
+  <h2>13. Medical Disclaimer</h2>
+  <p>Dawai is a reminder and organization tool, not a substitute for a doctor or pharmacist, and gives no diagnosis or treatment advice. Do not change doses without professional guidance; in an emergency call your local emergency number (997 in Saudi Arabia). Reminders may not arrive if the device is off, notifications are restricted or a Focus mode is active, and syncing with a caregiver may be delayed without an internet connection, so do not rely on them alone for critical medication.</p>
 
-  <h2>12. Changes to This Policy</h2>
+  <h2>14. Changes to This Policy</h2>
   <p>We may update this policy. The updated date appears at the top, and we will notify you in the App of any material change, especially if the way data is handled changes.</p>
 
-  <h2>13. Contact</h2>
+  <h2>15. Contact</h2>
   <p>The Dawai team: Sadeem Bin Helabi, Rwzan Maflahi, Shaima Alhomaidhi, Nora Almuqhim, Wajd Wael<br>
   Email: <a href="mailto:wajdabdelhai@gmail.com" dir="ltr">wajdabdelhai@gmail.com</a></p>
 </section>
